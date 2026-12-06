@@ -1,0 +1,75 @@
+# Lost in Transit
+
+Message queues and event-driven systems, learned by breaking
+them. One small pipeline, eight labs, one real thing broken
+and fixed in each.
+
+Part of the Breaking Prod lab venture. Each series stands
+alone — pick any one, in any order.
+
+The reference app is **SwiftParcel**: a parcel-delivery
+pipeline. Orders come in through a small API and flow through
+RabbitMQ to four workers — payment, packing, dispatch,
+notify. Docker Compose, pure Python, runs on any laptop.
+
+## Quick start
+
+```bash
+git clone https://github.com/NetworkNerd1337/Lost-in-Transit.git
+cd Lost-in-Transit
+docker compose up -d
+```
+
+Wait for the broker (poll, do not guess), then post an order:
+
+```bash
+for _ in $(seq 1 30); do
+  if curl -fsS -u swiftparcel:swiftparcel \
+      http://127.0.0.1:15672/api/overview >/dev/null 2>&1; then
+    echo "broker is up"
+    break
+  fi
+  sleep 2
+done
+curl -X POST http://127.0.0.1:8000/orders \
+  -H 'Content-Type: application/json' \
+  -d '{"customer": "Ada Lovelace", "items": ["Mechanical keyboard"], "total": 89.99}'
+```
+
+Open the management UI at <http://127.0.0.1:15672> (login
+`swiftparcel` / `swiftparcel`). Lab 00 walks through all of
+this in detail.
+
+## The labs
+
+| Lab | Title | What breaks |
+| --- | --- | --- |
+| 00 | [Setup](Lab-00-Setup) | — (get the stack running) |
+| 01 | [First queue](Lab-01-First-Queue) | A worker acks on delivery, so a crash loses the order |
+| 02 | [Exchanges and routing](Lab-02-Exchanges-Routing) | The payment queue binds the wrong key, so orders vanish |
+| 03 | [Acknowledgements](Lab-03-Acknowledgements) | A poison message is requeued forever instead of dead-lettered |
+| 04 | [Dead-letter queues](Lab-04-Dead-Letter-Queues) | The payment queue declares no dead-letter exchange, so rejected messages vanish |
+| 05 | [Retries and backoff](Lab-05-Retries-Backoff) | A failed message retries immediately, with no delay — a retry storm |
+| 06 | [Durability and scale](Lab-06-Durability-Scale) | Nothing is durable, so a broker restart eats the orders |
+| Capstone | [Black Friday](Capstone-Black-Friday) | All five bugs at once, on the biggest sale day |
+
+## How a lab works
+
+1. **Break it** — run the lab's `break_it.py`.
+2. **See it fail** — post an order, watch the management UI
+   and the worker logs.
+3. **Fix it** — edit the code, following the fix-it steps.
+4. **Prove it** — run the lab's `verify.py`. All checks green
+   means the lab is done. The verify scripts run against a
+   small in-memory stand-in for the broker, so they work
+   without Docker.
+
+Stuck? A lab's `fix_it.py` applies the fix for you. To undo
+every lab's break at once: `python labs/reset-all.py`.
+
+## The series
+
+This is one of a series of hands-on labs — see the full list
+in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+
+Next: [Lab 00 — Setup](Lab-00-Setup)
