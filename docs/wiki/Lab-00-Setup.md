@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the stack running and prove a message flows end to end.
 
@@ -8,13 +8,13 @@ Get the stack running and prove a message flows end to end.
 | --- | --- | --- |
 | `rabbitmq` | RabbitMQ 4.4.1 with the management plugin | 5672 (AMQP), 15672 (UI) |
 | `api` | The SwiftParcel order API (FastAPI) | 8000 |
-| `payment` | Charges the order | — |
-| `packing` | Packs the order | — |
-| `dispatch` | Books the courier | — |
-| `notify` | Tells the customer | — |
+| `payment` | Charges the order | none |
+| `packing` | Packs the order | none |
+| `dispatch` | Books the courier | none |
+| `notify` | Tells the customer | none |
 
 Everything publishes on `127.0.0.1` only. The broker's demo
-login is `swiftparcel` / `swiftparcel` — a lab credential, not
+login is `swiftparcel` / `swiftparcel`; a lab credential, not
 a secret.
 
 You need Docker and Docker Compose, and Python 3.12 or newer
@@ -86,4 +86,4 @@ docker compose down -v     # stop everything, wipe the broker data
 docker compose up -d       # start again
 ```
 
-Next: [Lab 01 — First queue](Lab-01-First-Queue)
+Next: [Lab 01: First queue](Lab-01-First-Queue)

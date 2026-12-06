@@ -1,4 +1,4 @@
-# Lab 04 — Dead-letter queues
+# Lab 04: Dead-letter queues
 
 Every queue in this series dead-letters to the same place:
 `orders.dead`. This lab is about what that queue is for, and
@@ -8,7 +8,7 @@ what happens when a queue forgets to declare it.
 
 A dead-letter queue is a holding pen with a workflow:
 messages arrive because something decided they could not be
-handled, and a human decides what happens next — fix the
+handled, and a human decides what happens next, fix the
 message and replay it, fix the code and replay it, or throw
 it away knowingly.
 
@@ -39,8 +39,8 @@ python labs/04-dead-letter-queues/break_it.py
 The script changes one thing in `swiftparcel/topology.py`:
 the payment queue's arguments lose the dead-letter exchange.
 Restart the stack and publish a poison message (the same
-one-liner as Lab 03). The worker rejects it — the logs say
-so — and then nothing. `orders.dead` stays empty. The
+one-liner as Lab 03). The worker rejects it (the logs say
+so) and then nothing. `orders.dead` stays empty. The
 message is gone, and with it the evidence.
 
 ## Fix it
@@ -69,4 +69,4 @@ exchange; a rejected message lands in `orders.dead`; the
 message can be read back intact; and a fixed message
 replayed into the pipeline is handled normally.
 
-Next: [Lab 05 — Retries and backoff](Lab-05-Retries-Backoff)
+Next: [Lab 05: Retries and backoff](Lab-05-Retries-Backoff)

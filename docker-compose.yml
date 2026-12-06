@@ -1,4 +1,4 @@
-# Lost in Transit — one Docker Compose stack for the whole series.
+# Lost in Transit, one Docker Compose stack for the whole series.
 #
 # RabbitMQ plus SwiftParcel: the order API and the four workers
 # (payment, packing, dispatch, notify). Every port is published
@@ -7,7 +7,7 @@
 #
 # The broker's demo login is swiftparcel / swiftparcel. It is a
 # lab credential, not a secret: change it if you expose this
-# stack beyond your laptop — which you should not.
+# stack beyond your laptop, which you should not.
 
 services:
   rabbitmq:

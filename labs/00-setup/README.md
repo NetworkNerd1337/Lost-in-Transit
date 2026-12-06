@@ -1,4 +1,4 @@
-# Lab 00 — Setup
+# Lab 00: Setup
 
 Get the stack running and prove a message flows end to end:
 an order posted to the API travels through RabbitMQ to all
@@ -15,13 +15,13 @@ payment → packing → dispatch → notify.
 | --- | --- | --- |
 | `rabbitmq` | RabbitMQ 4.4.1 with the management plugin | 5672 (AMQP), 15672 (UI) |
 | `api` | The SwiftParcel order API (FastAPI) | 8000 |
-| `payment` | Charges the order | — |
-| `packing` | Packs the order | — |
-| `dispatch` | Books the courier | — |
-| `notify` | Tells the customer | — |
+| `payment` | Charges the order | none |
+| `packing` | Packs the order | none |
+| `dispatch` | Books the courier | none |
+| `notify` | Tells the customer | none |
 
 Everything publishes on `127.0.0.1` only. The broker's demo
-login is `swiftparcel` / `swiftparcel` — a lab credential, not
+login is `swiftparcel` / `swiftparcel`; a lab credential, not
 a secret. Change it if you expose the stack beyond your laptop,
 which you should not.
 
@@ -36,7 +36,7 @@ stand-in for the broker, so they work even without Docker.
 docker compose up -d
 ```
 
-Wait for the broker to answer. Poll, do not guess — the
+Wait for the broker to answer. Poll, do not guess; the
 broker takes a few seconds to start:
 
 ```bash
@@ -93,7 +93,7 @@ bash run.sh
 ```
 
 That starts the API alone on `127.0.0.1:8000`. The full
-pipeline — broker plus workers — only runs from Compose.
+pipeline, broker plus workers, only runs from Compose.
 
 ## Check your work
 
@@ -126,4 +126,4 @@ docker compose up -d       # start again
 
 The broker's data lives in a named volume, so queues and
 messages survive a `down` without `-v`. Lab 06 is about which
-of them survive a broker restart — and which do not.
+of them survive a broker restart, and which do not.

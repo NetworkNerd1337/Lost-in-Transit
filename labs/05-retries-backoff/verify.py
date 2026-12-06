@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the pipeline behaves the way Lab 05 needs it to.
 
-A message that fails transiently must wait in the retry queue —
+A message that fails transiently must wait in the retry queue,
 not come straight back. Each attempt raises the counter in the
 headers, and after the maximum number of attempts the message
 is dead-lettered instead of retried again.
@@ -42,7 +42,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     STORE.orders.clear()
@@ -68,7 +68,7 @@ def main() -> int:
 
     delivered = fake.drain(limit=10)
     check(
-        "the failing message was delivered once, then parked — not stormed",
+        "the failing message was delivered once, then parked, not stormed",
         delivered == 1,
         f"delivered {delivered} time(s) in one drain",
     )

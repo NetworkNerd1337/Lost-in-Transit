@@ -1,19 +1,19 @@
-# Lab 05 — Retries and backoff
+# Lab 05: Retries and backoff
 
 Some failures are worth retrying. The trick is retrying later,
-not now — and stopping after a sane number of tries.
+not now, and stopping after a sane number of tries.
 
 ## Goal
 
 Fail an order transiently and watch it wait in the retry
-queue, come back after a delay, and — after the maximum
-attempts — land in the dead-letter queue.
+queue, come back after a delay, and (after the maximum
+attempts) land in the dead-letter queue.
 
 ## The concept, in plain language
 
 The retry path lives in `swiftparcel/retry.py`:
 
-1. A stage raises `TransientError` — the card processor
+1. A stage raises `TransientError`: the card processor
    timed out, the warehouse API is briefly down. The failure
    is about the moment, not the message.
 2. The shared handler sends the message to the **retry
@@ -22,7 +22,7 @@ The retry path lives in `swiftparcel/retry.py`:
    it is parked.
 3. The retry queue holds the message for 5 seconds
    (`x-message-ttl: 5000`), then dead-letters it back to the
-   `orders` exchange with its original routing key — so it
+   `orders` exchange with its original routing key, so it
    rejoins the pipeline at the stage it came from.
 4. Each attempt raises the counter. Past `MAX_ATTEMPTS` (3),
    the handler dead-letters the message instead. Three
@@ -30,7 +30,7 @@ The retry path lives in `swiftparcel/retry.py`:
 
 The delay matters more than the count. If a failing message
 goes straight back to the work queue, it is redelivered
-immediately — and if the failure is a struggling downstream
+immediately, and if the failure is a struggling downstream
 service, every consumer retries at once, the service gets
 hammered harder, more calls fail, and more retries pile on.
 That is a **retry storm**: the retry traffic becomes the
@@ -41,7 +41,7 @@ together.
 
 The flaky card: an order with total exactly `13.37` always
 fails the charge with a transient error, on purpose. It is
-the lab's way to watch a retry happen on demand — post an
+the lab's way to watch a retry happen on demand, post an
 order for 13.37 and the payment stage will fail it, every
 time.
 
@@ -66,7 +66,7 @@ curl -X POST http://127.0.0.1:8000/orders \
 ```
 
 Watch the payment worker's logs: the same order is charged,
-fails, charged, fails — four deliveries in a fraction of a
+fails, charged, fails, four deliveries in a fraction of a
 second, then it is dead-lettered. Nothing waited. The retry
 queue stays empty the whole time. On a quiet laptop that
 looks harmless; under load, with a hundred orders failing
@@ -88,8 +88,8 @@ channel.basic_publish(
 ```
 
 Restart the stack and post the flaky order again. This time
-the management UI shows it sitting in `orders.retry` — one
-message, waiting out its 5 seconds — then rejoining the
+the management UI shows it sitting in `orders.retry` (one
+message, waiting out its 5 seconds) then rejoining the
 payment queue, failing again, and waiting again. After the
 third attempt it lands in `orders.dead`.
 

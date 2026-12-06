@@ -26,13 +26,13 @@ docker compose logs api | tail -20
 ```
 
 A 503 with "could not be routed" means the publish was
-mandatory and matched no binding — the topology is wrong.
+mandatory and matched no binding; the topology is wrong.
 See Lab 02.
 
 ## Orders sit in a queue and nobody consumes them
 
 Open the management UI and look at the queue: if it has
-consumers, the worker is running but not acking — check its
+consumers, the worker is running but not acking, check its
 logs. If it has no consumers, the worker is not running:
 
 ```bash
@@ -59,7 +59,7 @@ work queue needs `x-dead-letter-exchange: orders.dlx`.
 
 Durability (Lab 06): the queue must be durable, the message
 must be persistent, and the publisher must use confirms.
-Check all three — one missing is enough to lose the order.
+Check all three, one missing is enough to lose the order.
 
 ## The verify scripts fail but the live stack works
 

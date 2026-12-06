@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Retries: what happens when a stage fails transiently.
 
-A failed message is not sent straight back to the work queue —
+A failed message is not sent straight back to the work queue,
 that is how a retry storm starts, with every consumer retrying
 at once and the broker doing nothing but redelivering the same
 failing message. Instead the message goes to the retry exchange
@@ -10,7 +10,7 @@ for `RETRY_TTL_MS`, then dead-letters it back into the pipeline
 at the stage it came from. After `MAX_ATTEMPTS` attempts the
 worker stops retrying and dead-letters the message instead.
 
-The delay grows with the attempt number — exponential backoff —
+The delay grows with the attempt number, exponential backoff,
 with a random jitter, so a fleet of workers that all failed at
 the same moment do not all retry at the same moment.
 """

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Orders: the data the pipeline carries.
 
-An order is a plain dict — the same shape in the seed file, on
+An order is a plain dict, the same shape in the seed file, on
 the wire as JSON, and in the store. The API owns the store of
 orders it created; the workers read the orders out of the
 messages they consume. Nothing here needs a database: the store
@@ -26,7 +26,7 @@ class TransientError(Exception):
     """A failure that might succeed if tried again later.
 
     The payment provider timing out, the warehouse API being
-    briefly unreachable — the kind of failure a retry is for.
+    briefly unreachable, the kind of failure a retry is for.
     """
 
 

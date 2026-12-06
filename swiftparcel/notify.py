@@ -3,7 +3,7 @@
 
 Consumes `order.dispatched` from the notify queue and tells the
 customer their parcel is on its way. Nothing is published after
-this stage — the notification is the end of the line, so the
+this stage, the notification is the end of the line, so the
 handler's only job is to record that it happened and ack.
 """
 

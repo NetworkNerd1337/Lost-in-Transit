@@ -1,7 +1,7 @@
-# Lab 02 — Exchanges and routing
+# Lab 02: Exchanges and routing
 
 A producer never sends a message to a queue. It sends it to
-an exchange, with a routing key — and the exchange decides
+an exchange, with a routing key, and the exchange decides
 which queues get a copy.
 
 ## The concept
@@ -38,7 +38,7 @@ python labs/02-exchanges-routing/break_it.py
 The script changes one thing in `swiftparcel/topology.py`:
 the payment queue binds with routing key `order.created`
 instead of `order.new`. Restart the stack and post an order:
-nothing happens, no worker logs, no error — and the
+nothing happens, no worker logs, no error, and the
 management UI shows the order in `orders.dead`. The alternate
 exchange caught it. Without the alternate exchange, the
 order would have vanished with no trace anywhere.
@@ -61,4 +61,4 @@ with a key nothing matches lands in the dead-letter queue;
 the exchange declares its alternate; and a mandatory publish
 with no route at all raises instead of vanishing.
 
-Next: [Lab 03 — Acknowledgements](Lab-03-Acknowledgements)
+Next: [Lab 03: Acknowledgements](Lab-03-Acknowledgements)

@@ -3,7 +3,7 @@
 ## Do I need Docker?
 
 Yes, for the live stack: RabbitMQ runs in a container. The
-verify scripts and the tests do not need it — they run
+verify scripts and the tests do not need it; they run
 against a small in-memory stand-in for the broker
 (`swiftparcel/broker.py`).
 
@@ -15,7 +15,7 @@ helps.
 
 ## How long does a lab take?
 
-About 30–45 minutes each. The capstone takes a bit longer —
+About 30 to 45 minutes each. The capstone takes a bit longer,
 it is five bugs at once.
 
 ## What if I break something I cannot fix?
@@ -34,7 +34,7 @@ together.
 The verify scripts run against `FakeBroker`, an in-memory
 model of the broker that speaks the same small slice of the
 pika API the workers use. It models routing, dead letters,
-TTL, acks, and restarts — the behaviours the labs teach.
+TTL, acks, and restarts; the behaviours the labs teach.
 The live-stack steps in each lab README are for watching the
 real broker do the same things.
 
@@ -49,7 +49,7 @@ just less predictably.
 
 `swiftparcel` / `swiftparcel` is a lab credential, not a
 secret. Everything publishes on `127.0.0.1` only. Change the
-credentials if you expose the stack beyond your laptop —
+credentials if you expose the stack beyond your laptop,
 which you should not.
 
 Next: [Glossary](Glossary)

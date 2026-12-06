@@ -1,4 +1,4 @@
-# Lab 01 — First queue
+# Lab 01: First queue
 
 Publish a message, consume it, and learn the one rule the
 whole series rests on: a message is not done until it is
@@ -14,8 +14,8 @@ that a worker crashing mid-message does not lose the order.
 A queue is a waiting line with a guarantee attached. The
 producer puts a message on the line; the consumer takes it
 off. The guarantee is **at-least-once delivery**: the broker
-keeps the message until the consumer says "done" — the
-acknowledgement, or ack — and if the consumer dies before
+keeps the message until the consumer says "done" (the
+acknowledgement, or ack) and if the consumer dies before
 acking, the broker hands the message to someone else. The
 price of that guarantee is duplicates: a message can be
 delivered more than once, so every handler in this series is
@@ -33,7 +33,7 @@ Two more facts that matter everywhere in this series:
   in `start_consuming`.
 
 The consumer registers with `auto_ack=False`, which means "do
-not remove the message on delivery — wait for my ack." The
+not remove the message on delivery, wait for my ack." The
 ack itself is the last line of the shared handler in
 `swiftparcel/worker.py`, in `make_on_message`: handle the
 message, then `basic_ack`.
@@ -46,7 +46,7 @@ python labs/01-first-queue/break_it.py
 
 The script changes one thing in `swiftparcel/worker.py`: the
 consumer now registers with `auto_ack=True`. The message is
-removed from the queue the moment it is delivered — before
+removed from the queue the moment it is delivered, before
 the handler runs, before the charge happens.
 
 Prove it on the live stack. Restart the workers so they pick
@@ -63,7 +63,7 @@ docker compose up -d payment
 ```
 
 Then look at the payment queue in the management UI: the order
-is gone. Nobody charged it, nobody will — the broker removed
+is gone. Nobody charged it, nobody will; the broker removed
 it on delivery, and the crash took the only copy with it. That
 is what `auto_ack=True` costs: a crash is no longer a
 redelivery, it is a loss.
@@ -84,7 +84,7 @@ channel.basic_consume(
 The rule: **ack after handling, never on delivery.** With
 `auto_ack=False`, a crash leaves the message unacked, and the
 broker requeues it for the next delivery. The order is charged
-on the retry — late, but charged.
+on the retry, late, but charged.
 
 Restart the workers and post another order: it flows through
 to `notify`, and the management UI shows the queue draining

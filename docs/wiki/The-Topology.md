@@ -21,7 +21,7 @@ topology, in one place. The source of truth is
 | `dispatch` | yes | classic | `x-dead-letter-exchange: orders.dlx` |
 | `notify` | yes | classic | `x-dead-letter-exchange: orders.dlx` |
 | `orders.retry` | yes | classic | `x-message-ttl: 5000`, `x-dead-letter-exchange: orders` |
-| `orders.dead` | yes | classic | — |
+| `orders.dead` | yes | classic | none |
 
 ## Bindings
 
@@ -41,8 +41,8 @@ topology, in one place. The source of truth is
    and header `x-attempt: 1`, then acks the original.
 2. The message waits in `orders.retry` for 5 seconds.
 3. The TTL expires. The queue dead-letters the message to
-   the `orders` exchange — with no routing-key override, so
-   the message's original key (`order.new`) is used — and
+   the `orders` exchange (with no routing-key override, so
+   the message's original key (`order.new`) is used) and
    it lands back in `payment`.
 4. Each attempt raises `x-attempt`. Past 3 attempts, the
    handler dead-letters the message to `orders.dlx` instead.

@@ -1,7 +1,7 @@
-# Lab 02 — Exchanges and routing
+# Lab 02: Exchanges and routing
 
 A producer never sends a message to a queue. It sends it to
-an exchange, with a routing key — and the exchange decides
+an exchange, with a routing key, and the exchange decides
 which queues get a copy.
 
 ## Goal
@@ -41,8 +41,8 @@ Two safety nets catch messages that match nothing:
   it lands in `orders.dead` where it can be seen.
 - The API publishes with `mandatory=True`. A mandatory
   publish to an exchange with no alternate and no matching
-  binding fails loudly — the publisher gets the message back
-  — instead of the message vanishing.
+  binding fails loudly, the publisher gets the message back
+  instead of the message vanishing.
 
 ## Break it
 
@@ -67,7 +67,7 @@ curl -X POST http://127.0.0.1:8000/orders \
 Nothing happens. No worker logs, no error, no order. Open
 the management UI: the `orders.dead` queue has one message,
 and `payment` has none. The alternate exchange caught the
-order — that is the safety net working — but the pipeline is
+order (that is the safety net working) but the pipeline is
 still broken, because the binding is wrong.
 
 Now imagine the same mistake without the alternate exchange:

@@ -3,7 +3,7 @@
 These tests run against the code as shipped (correct state).
 They prove the fixed behaviour every lab's verify script
 checks, and they catch regressions in the pipeline itself.
-All of them run on the FakeBroker — no Docker, no live broker.
+All of them run on the FakeBroker, no Docker, no live broker.
 """
 
 import json

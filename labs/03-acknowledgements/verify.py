@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the pipeline behaves the way Lab 03 needs it to.
 
-A poison message — one that can never be a valid order — must
+A poison message, one that can never be a valid order, must
 be dead-lettered after exactly one delivery. Nacking it with
 requeue=True redelivers it forever: the worker burns its whole
 day on a message that will never work, and every good order
@@ -38,7 +38,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     STORE.orders.clear()
@@ -47,7 +47,7 @@ def main() -> int:
     topology.declare_topology(fake)
     payment.start_consuming(fake)
 
-    # A poison message: valid JSON, but not an order — no order_id.
+    # A poison message: valid JSON, but not an order, no order_id.
     fake.basic_publish(
         exchange="orders",
         routing_key="order.new",

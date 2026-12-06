@@ -36,7 +36,7 @@ jobs:
       - name: Run the tests
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m pytest tests/ -q -p no:cacheprovider
 
-      - name: Lab 00 drill — the setup checks pass
+      - name: Lab 00 drill, the setup checks pass
         run: PYTHONDONTWRITEBYTECODE=1 python3 labs/00-setup/verify.py
 
       # The API's reads never touch the broker, so this drill needs

@@ -2,7 +2,7 @@
 """Check the Lab 00 setup works: the stack files parse, the
 code imports, the topology declares, and the API answers.
 
-This lab has no break — its verify just proves the setup works.
+This lab has no break, its verify just proves the setup works.
 It runs entirely against the FakeBroker, so it needs no Docker
 and no live RabbitMQ.
 
@@ -39,7 +39,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     compose = yaml.safe_load((args.root / "docker-compose.yml").read_text())

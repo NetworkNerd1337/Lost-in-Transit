@@ -8,15 +8,12 @@ Message queues and event-driven systems, learned by breaking
 them. One small pipeline, eight labs, one real thing broken
 and fixed in each.
 
-Part of the Breaking Prod lab venture. Each series stands
-alone — pick any one, in any order.
-
 The reference app is **SwiftParcel**: a parcel-delivery
 pipeline. Orders come in through a small API and flow through
-RabbitMQ to four workers — payment, packing, dispatch,
+RabbitMQ to four workers: payment, packing, dispatch,
 notify. Docker Compose, pure Python, runs on any laptop. Each
-lab breaks one thing about how message queues work — the ack,
-the routing key, the dead letter, the retry, the durability —
+lab breaks one thing about how message queues work (the ack,
+the routing key, the dead letter, the retry, the durability)
 and you fix it, then prove it with a script.
 
 ## Quick start
@@ -64,12 +61,12 @@ python3 -m venv .venv
 
 | Lab | Title | What breaks |
 | --- | --- | --- |
-| 00-setup | Setup | — (get the stack running) |
+| 00-setup | Setup | Nothing (get the stack running) |
 | 01-first-queue | First queue | A worker acks on delivery, so a crash loses the order |
 | 02-exchanges-routing | Exchanges and routing | The payment queue binds the wrong key, so orders vanish |
 | 03-acknowledgements | Acknowledgements | A poison message is requeued forever instead of dead-lettered |
 | 04-dead-letter-queues | Dead-letter queues | The payment queue declares no dead-letter exchange, so rejected messages vanish |
-| 05-retries-backoff | Retries and backoff | A failed message retries immediately, with no delay — a retry storm |
+| 05-retries-backoff | Retries and backoff | A failed message retries immediately, with no delay; a retry storm |
 | 06-durability-scale | Durability and scale | Nothing is durable, so a broker restart eats the orders |
 | capstone | Black Friday | All five bugs at once, on the biggest sale day |
 
@@ -88,30 +85,39 @@ flowchart LR
     class A,B,C,D charcoal
 ```
 
-1. **Break it** — run the lab's `break_it.py`. It changes one
+1. **Break it**: run the lab's `break_it.py`. It changes one
    small piece of the pipeline, the way a real mistake would.
-2. **See it fail** — post an order, watch the management UI
+2. **See it fail**: post an order, watch the management UI
    and the worker logs, and see the wrong behaviour with your
    own eyes. Every lab README shows the exact commands.
-3. **Fix it** — edit the code, following the fix-it steps.
-4. **Prove it** — run the lab's `verify.py`. All checks green
+3. **Fix it**: edit the code, following the fix-it steps.
+4. **Prove it**: run the lab's `verify.py`. All checks green
    means the lab is done. The verify scripts run against a
    small in-memory stand-in for the broker
    (`swiftparcel/broker.py`), so they work without Docker.
 
-Stuck? A lab's `fix_it.py` applies the fix for you — try it by
+Stuck? A lab's `fix_it.py` applies the fix for you, try it by
 hand first. To undo every lab's break at once:
 `python labs/reset-all.py`.
 
 ## The series
 
-This is one of a series of hands-on labs — see the full list in [Breaking Prod](https://github.com/NetworkNerd1337/Breaking-Prod).
+This is one of six labs in the Application Platform Series. Same formula every time: one thing, built up lab by lab, on your laptop, for $0. Pick any of them, start at Lab 00, and go in order inside that repo. You don't need to have done the others first.
+
+- [404 Not Found](https://github.com/NetworkNerd1337/404-Not-Found): APIs and backends with FastAPI (versioning, pagination, rate limits)
+- **Lost in Transit** (this repo): message queues with RabbitMQ (dead letters, retries, durability)
+- [Cache Money](https://github.com/NetworkNerd1337/Cache-Money): caching with Redis (TTLs, stampedes, stale reads)
+- [Trust No One](https://github.com/NetworkNerd1337/Trust-No-One): identity, auth and secrets with Keycloak and Vault
+- [Hack Yourself](https://github.com/NetworkNerd1337/Hack-Yourself): web app security, attacking and then patching a vulnerable shop
+- [Run It Again](https://github.com/NetworkNerd1337/Run-It-Again): configuration management with Ansible (idempotency, drift, roles)
+
+More series live on the [Learning Labs](https://ryanthomashuff.com/learning-labs/) page.
 
 ## The pipeline at a glance
 
 | Stage | Queue | Routing key | Does |
 | --- | --- | --- | --- |
-| API | — | `order.new` | Takes the order, publishes it |
+| API | none | `order.new` | Takes the order, publishes it |
 | Payment | `payment` | `order.new` | Charges, publishes `order.paid` |
 | Packing | `packing` | `order.paid` | Packs, publishes `order.packed` |
 | Dispatch | `dispatch` | `order.packed` | Books the courier, publishes `order.dispatched` |
@@ -125,7 +131,7 @@ TTL) and rejoin the pipeline at the stage they came from.
 
 **Do I need Docker?**
 Yes, for the live stack: RabbitMQ runs in a container. The
-verify scripts and the tests do not need it — they run
+verify scripts and the tests do not need it; they run
 against the in-memory broker stand-in.
 
 **Do I need to know RabbitMQ already?**
@@ -133,7 +139,7 @@ No. Lab 00 assumes nothing, and each lab explains the concept
 in plain language before it breaks anything. Some Python helps.
 
 **How long does a lab take?**
-About 30–45 minutes each. The capstone takes a bit longer — it
+About 30 to 45 minutes each. The capstone takes a bit longer; it
 is five bugs at once.
 
 **What if I break something I cannot fix?**

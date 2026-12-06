@@ -1,13 +1,13 @@
-# Lab 05 — Retries and backoff
+# Lab 05: Retries and backoff
 
 Some failures are worth retrying. The trick is retrying
-later, not now — and stopping after a sane number of tries.
+later, not now, and stopping after a sane number of tries.
 
 ## The concept
 
 The retry path lives in `swiftparcel/retry.py`:
 
-1. A stage raises `TransientError` — the card processor
+1. A stage raises `TransientError`: the card processor
    timed out. The failure is about the moment, not the
    message.
 2. The handler sends the message to the **retry exchange**
@@ -22,7 +22,7 @@ The retry path lives in `swiftparcel/retry.py`:
 
 The delay matters more than the count. If a failing message
 goes straight back to the work queue, it is redelivered
-immediately — and if the failure is a struggling downstream
+immediately, and if the failure is a struggling downstream
 service, every consumer retries at once, the service gets
 hammered harder, more calls fail, and more retries pile on.
 That is a **retry storm**. The delay breaks the loop, and
@@ -53,7 +53,7 @@ curl -X POST http://127.0.0.1:8000/orders \
 ```
 
 Watch the payment worker's logs: the same order is charged,
-fails, charged, fails — four deliveries in a fraction of a
+fails, charged, fails, four deliveries in a fraction of a
 second, then it is dead-lettered. The retry queue stays empty
 the whole time.
 
@@ -77,4 +77,4 @@ parked in the retry queue; the retry carries attempt 1 in its
 headers; after the delay it is back in the payment queue; and
 after the maximum attempts it is dead-lettered.
 
-Next: [Lab 06 — Durability and scale](Lab-06-Durability-Scale)
+Next: [Lab 06: Durability and scale](Lab-06-Durability-Scale)

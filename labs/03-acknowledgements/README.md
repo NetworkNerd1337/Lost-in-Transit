@@ -1,4 +1,4 @@
-# Lab 03 — Acknowledgements
+# Lab 03: Acknowledgements
 
 Ack, nack, reject: three verbs that decide whether a message
 is done, retried, or dead. This lab is about the one that
@@ -7,13 +7,13 @@ gets it wrong most often.
 ## Goal
 
 Send a poison message through the pipeline and prove it is
-dead-lettered after exactly one delivery — not redelivered
+dead-lettered after exactly one delivery; not redelivered
 forever.
 
 ## The concept, in plain language
 
-The shared handler in `swiftparcel/worker.py` — `make_on_message`
-— sorts every failure into one of three buckets:
+The shared handler in `swiftparcel/worker.py`, `make_on_message`
+sorts every failure into one of three buckets:
 
 - **Handled cleanly** → `basic_ack`. The message is done.
 - **Poison** (the message can never be a valid order: bad
@@ -26,7 +26,7 @@ The shared handler in `swiftparcel/worker.py` — `make_on_message`
 
 `basic_nack` and `basic_reject` both settle a message, and
 both take a `requeue` flag. With `requeue=True` the message
-goes back to the front of the queue and is delivered again —
+goes back to the front of the queue and is delivered again,
 immediately, to the next available consumer. With
 `requeue=False` the message is dead-lettered (if the queue
 declares a dead-letter exchange) or dropped. The flag is one
@@ -46,7 +46,7 @@ python labs/03-acknowledgements/break_it.py
 
 The script changes one thing in `swiftparcel/worker.py`: the
 poison handler nacks with `requeue=True`. Restart the stack
-and send a poison message — a valid JSON object that is not
+and send a poison message; a valid JSON object that is not
 an order:
 
 ```bash
@@ -56,7 +56,7 @@ curl -X POST http://127.0.0.1:8000/orders \
   -d '{"customer": "Nobody", "items": ["Widget"], "total": 9.99}'
 ```
 
-Wait — the API validates its input, so that order is refused
+Wait, the API validates its input, so that order is refused
 with a 422. The poison has to come from somewhere the API
 does not guard. Publish it straight to the broker with the
 management UI (Queues → payment → Publish message), or with
@@ -75,7 +75,7 @@ EOF
 ```
 
 Watch the payment worker's logs: the same message is
-delivered, rejected, delivered, rejected — the delivery
+delivered, rejected, delivered, rejected; the delivery
 count climbs and never stops. Every good order behind it
 waits, because the poison message is always at the front of
 the queue. That is a poison loop, and it is the most common
@@ -115,5 +115,5 @@ the fix for you.
   means dead-letter it; with `requeue=True` means try again.
 - Poison is a property of the message, not the moment: if it
   can never be valid, retrying it is pure waste.
-- A poison loop wedges the queue — the bad message stays at
+- A poison loop wedges the queue; the bad message stays at
   the front and everything behind it waits.

@@ -1,7 +1,7 @@
-# Lab 06 — Durability and scale
+# Lab 06: Durability and scale
 
 Everything so far assumed the broker stays up. It will not.
-This lab is about what survives a restart — and what a
+This lab is about what survives a restart, and what a
 second consumer does to your ordering.
 
 ## The concept
@@ -26,11 +26,11 @@ failure does not lose the queue. Payment is the one stage
 where a lost message is lost money.
 
 Scale, briefly: a second payment worker is a **competing
-consumer** — two workers on the same queue, each taking
+consumer**, two workers on the same queue, each taking
 messages as they are ready. Throughput doubles, and ordering
 breaks: with two consumers, nothing promises that order 1002
 is charged before order 1003. That is the trade, and it is
-why prefetch matters — with prefetch 1, a slow worker cannot
+why prefetch matters, with prefetch 1, a slow worker cannot
 hoard messages the fast one could be handling.
 
 ```bash
@@ -58,7 +58,7 @@ docker compose restart rabbitmq
 
 Wait for the broker to come back up, then look at the
 queues: `payment` is gone entirely, and the order with it.
-The API answered 201 — it believed the order was accepted —
+The API answered 201 (it believed the order was accepted)
 and the broker has no record of it.
 
 ## Fix it
@@ -83,4 +83,4 @@ every work queue is durable; publisher confirms are on; an
 order published through the API is persistent; and both the
 queue and the message survive a broker restart.
 
-Next: [Capstone — Black Friday](Capstone-Black-Friday)
+Next: [Capstone. Black Friday](Capstone-Black-Friday)

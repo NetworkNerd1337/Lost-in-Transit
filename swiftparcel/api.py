@@ -3,7 +3,7 @@
 pipeline.
 
 `POST /orders` takes an order, stores it, and publishes
-`order.new` to the `orders` exchange — mandatory, persistent,
+`order.new` to the `orders` exchange, mandatory, persistent,
 with publisher confirms on. If the broker is unreachable the
 endpoint answers 503 instead of pretending the order was
 accepted: an order the pipeline never saw is worse than an

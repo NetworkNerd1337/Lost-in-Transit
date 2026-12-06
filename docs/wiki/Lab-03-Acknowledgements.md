@@ -1,4 +1,4 @@
-# Lab 03 — Acknowledgements
+# Lab 03: Acknowledgements
 
 Ack, nack, reject: three verbs that decide whether a message
 is done, retried, or dead.
@@ -53,7 +53,7 @@ EOF
 ```
 
 Watch the payment worker's logs: the same message is
-delivered, rejected, delivered, rejected — and every good
+delivered, rejected, delivered, rejected, and every good
 order behind it waits, because the poison message is always
 at the front of the queue.
 
@@ -75,4 +75,4 @@ The checks: the poison message is delivered exactly once, it
 lands in the dead-letter queue, the payment queue ends empty,
 and a good order behind it still gets paid.
 
-Next: [Lab 04 — Dead-letter queues](Lab-04-Dead-Letter-Queues)
+Next: [Lab 04: Dead-letter queues](Lab-04-Dead-Letter-Queues)

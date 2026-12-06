@@ -2,8 +2,8 @@
 """Payment: the first stage of the pipeline.
 
 Consumes `order.new` from the payment queue, charges the
-customer, and publishes `order.paid`. The charge is simulated —
-no real money moves — but the failure modes are real: a card
+customer, and publishes `order.paid`. The charge is simulated,
+no real money moves, but the failure modes are real: a card
 processor that times out (transient, retry it) and a message
 that is not an order at all (poison, dead-letter it).
 

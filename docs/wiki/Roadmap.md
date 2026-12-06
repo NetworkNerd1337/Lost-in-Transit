@@ -7,7 +7,7 @@ nothing here is promised on a date.
 
 - The reference pipeline: SwiftParcel on RabbitMQ, in-memory
   broker stand-in for the verify scripts and tests.
-- Labs 00–06 and the capstone, each with break-it, fix-it,
+- Labs 00 to 06 and the capstone, each with break-it, fix-it,
   and verify scripts.
 - CI drills that prove every break fails and every fix passes.
 - The wiki: one page per lab plus reference pages.
@@ -15,7 +15,7 @@ nothing here is promised on a date.
 ## Next
 
 - **A second topology.** A second Compose stack (a fanout
-  broadcast — one order event, many subscribers) so learners
+  broadcast, one order event, many subscribers) so learners
   can re-run the routing lab against an unfamiliar shape.
 - **A competing-consumer lab.** A lab on scaling a stage to
   two workers: what happens to ordering, and what prefetch

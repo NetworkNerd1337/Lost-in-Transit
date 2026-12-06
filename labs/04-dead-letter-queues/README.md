@@ -1,4 +1,4 @@
-# Lab 04 — Dead-letter queues
+# Lab 04: Dead-letter queues
 
 Every queue in this series dead-letters to the same place:
 `orders.dead`. This lab is about what that queue is for, and
@@ -14,7 +14,7 @@ read it back, fix it, and replay it into the pipeline.
 A dead-letter queue is not an error log. It is a holding pen
 with a workflow: messages arrive there because something
 decided they could not be handled, and a human (or a tool)
-decides what happens next — fix the message and replay it, fix
+decides what happens next, fix the message and replay it, fix
 the code and replay it, or throw it away knowingly.
 
 A queue dead-letters when it is declared with the argument
@@ -33,7 +33,7 @@ one place. Three things send a message there:
 
 1. It is nacked or rejected with `requeue=False` (Lab 03).
 2. It expires in a queue with a TTL (Lab 05).
-3. It exceeds its queue's length limit — not used in this
+3. It exceeds its queue's length limit; not used in this
    series, but the same mechanism.
 
 Two things people get wrong about dead-letter queues:
@@ -70,7 +70,7 @@ conn.close()
 EOF
 ```
 
-The worker rejects it — the logs say so — and then nothing.
+The worker rejects it (the logs say so) and then nothing.
 `orders.dead` stays empty. The message is gone, and with it
 the evidence of what went wrong. That is the break: the
 rejection worked, the dead-lettering did not, because the
@@ -121,7 +121,7 @@ the fix for you.
 - A dead-letter queue is a holding pen with a workflow, not
   an error log.
 - It only exists if the queue declares `x-dead-letter-exchange`.
-- Without it, rejected messages vanish — and so does the
+- Without it, rejected messages vanish, and so does the
   evidence.
 - Dead-lettering preserves the message, so it can be fixed
   and replayed.

@@ -1,4 +1,4 @@
-# SwiftParcel services. One image, five commands — the
+# SwiftParcel services. One image, five commands, the
 # service that runs is chosen by the compose file's
 # `command:` (the API, or one of the four workers).
 FROM python:3.13-slim

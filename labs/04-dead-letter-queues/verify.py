@@ -2,7 +2,7 @@
 """Check the pipeline behaves the way Lab 04 needs it to.
 
 A message rejected with requeue=False must land in the
-dead-letter queue, where it can be inspected and replayed — not
+dead-letter queue, where it can be inspected and replayed, not
 vanish. A queue only dead-letters when it was declared with a
 dead-letter exchange.
 
@@ -38,7 +38,7 @@ def main() -> int:
         results.append(ok)
         line = f"[{'PASS' if ok else 'FAIL'}] {name}"
         if detail and not ok:
-            line += f" — {detail}"
+            line += f", {detail}"
         print(line)
 
     STORE.orders.clear()
@@ -54,7 +54,7 @@ def main() -> int:
     )
 
     # A poison message, rejected by the worker, must be
-    # dead-lettered — and a dead-lettered message can be read
+    # dead-lettered, and a dead-lettered message can be read
     # back out of the dead-letter queue.
     fake.basic_publish(
         exchange="orders",

@@ -2,7 +2,7 @@
 """Break the pipeline the way Lab 05 describes: a failed
 message is sent straight back to the work exchange instead of
 to the retry exchange, so it is retried immediately, with no
-delay and no backoff — a retry storm.
+delay and no backoff, a retry storm.
 
 Run from the repo root:
 

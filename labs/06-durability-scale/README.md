@@ -1,13 +1,13 @@
-# Lab 06 — Durability and scale
+# Lab 06: Durability and scale
 
 Everything so far assumed the broker stays up. It will not.
-This lab is about what survives a restart — and what a
+This lab is about what survives a restart, and what a
 second consumer does to your ordering.
 
 ## Goal
 
 Restart the broker and prove the orders survive: durable
-queues, persistent messages, publisher confirms — and a
+queues, persistent messages, publisher confirms, and a
 quorum queue for the one stage where losing a message means
 losing money.
 
@@ -20,14 +20,14 @@ Durability is three promises, and all three must hold:
    its messages go with it.
 2. **The message is persistent.** Published with
    `delivery_mode=2`. A transient message (`delivery_mode=1`)
-   in a durable queue is still dropped on restart — the
+   in a durable queue is still dropped on restart; the
    queue survives, the message does not.
 3. **The publisher waits for confirmation.** The channel is
    opened with `confirm_delivery()` (in
    `swiftparcel/broker.py`, `channel_for`), so a publish that
    returns True was accepted by the broker. Without confirms,
-   a publish that vanishes — the broker was mid-restart, the
-   connection dropped — is never noticed.
+   a publish that vanishes (the broker was mid-restart, the
+   connection dropped) is never noticed.
 
 Break any one and a restart eats the order. That is why the
 lab breaks all three at once.
@@ -41,11 +41,11 @@ guarantee the broker offers. The other queues are classic
 durable queues, which is enough for them.
 
 Scale, briefly: a second payment worker is a **competing
-consumer** — two workers on the same queue, each taking
+consumer**, two workers on the same queue, each taking
 messages as they are ready. Throughput doubles, and ordering
 breaks: with two consumers, nothing promises that order 1002
 is charged before order 1003. That is the trade, and it is
-why prefetch matters — with prefetch 1, a slow worker cannot
+why prefetch matters, with prefetch 1, a slow worker cannot
 hoard messages the fast one could be handling. Try it: scale
 payment to two replicas and post ten orders, then watch the
 management UI show both workers sharing the queue.
@@ -76,8 +76,8 @@ docker compose restart rabbitmq
 
 Wait for the broker to come back up (poll the management
 API, as in Lab 00), then look at the queues: `payment` is
-gone entirely, and the order with it. The API answered 201 —
-it believed the order was accepted — and the broker has no
+gone entirely, and the order with it. The API answered 201,
+it believed the order was accepted, and the broker has no
 record of it. That is the failure: the API's promise and the
 broker's reality disagreed, and nobody noticed, because
 confirms were off.

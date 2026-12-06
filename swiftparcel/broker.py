@@ -5,10 +5,10 @@ The real path is `pika`: `connect()` opens a BlockingConnection
 and `channel_for()` returns a channel with publisher confirms on.
 
 The stand-in is `FakeBroker`. It implements the same small slice
-of the pika channel API the workers use — exchange_declare,
+of the pika channel API the workers use, exchange_declare,
 queue_declare, queue_bind, basic_publish, basic_get, basic_ack,
 basic_nack, basic_reject, basic_qos, basic_consume,
-confirm_delivery — so the labs' verify scripts and the test suite
+confirm_delivery, so the labs' verify scripts and the test suite
 can run without a broker. A lab that needs the live stack says so
 in its README; everything else runs against the fake.
 
@@ -32,7 +32,7 @@ others:
   past its TTL, which is close enough for the labs.
 - acknowledgements: with `auto_ack=False` a delivered message
   stays in flight until it is acked, nacked, or rejected. If a
-  consumer callback raises, the fake requeues the message — the
+  consumer callback raises, the fake requeues the message, the
   way a broker requeues a message when its consumer's channel
   closes. With `auto_ack=True` the message is gone on delivery,
   whatever the handler does.
@@ -81,7 +81,7 @@ def channel_for(source):
 
     `source` is a real BlockingConnection or a FakeBroker (which
     is its own channel). Either way the channel that comes back
-    has confirms enabled — a publish that returns True was
+    has confirms enabled, a publish that returns True was
     accepted by the broker.
     """
     if isinstance(source, FakeBroker):

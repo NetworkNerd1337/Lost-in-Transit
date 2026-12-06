@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Break the pipeline the way Lab 06 describes: nothing is
-durable — the payment queue is not durable and not a quorum
+durable, the payment queue is not durable and not a quorum
 queue, orders are published transient, and publisher confirms
 are off.
 

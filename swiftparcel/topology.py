@@ -58,7 +58,7 @@ RETRY_QUEUE_ARGS = {
 def declare_topology(channel) -> None:
     """Declare every exchange, queue, and binding on a channel.
 
-    Works on a real pika channel and on the FakeBroker — both
+    Works on a real pika channel and on the FakeBroker, both
     speak the same calls. Declarations are idempotent: running
     this twice changes nothing.
     """
