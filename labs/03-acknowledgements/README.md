@@ -7,7 +7,7 @@ gets it wrong most often.
 ## Goal
 
 Send a poison message through the pipeline and prove it is
-dead-lettered after exactly one delivery; not redelivered
+dead-lettered after exactly one delivery, not redelivered
 forever.
 
 ## The concept, in plain language
@@ -75,7 +75,7 @@ EOF
 ```
 
 Watch the payment worker's logs: the same message is
-delivered, rejected, delivered, rejected; the delivery
+delivered, rejected, delivered, rejected. The delivery
 count climbs and never stops. Every good order behind it
 waits, because the poison message is always at the front of
 the queue. That is a poison loop, and it is the most common
@@ -115,5 +115,5 @@ the fix for you.
   means dead-letter it; with `requeue=True` means try again.
 - Poison is a property of the message, not the moment: if it
   can never be valid, retrying it is pure waste.
-- A poison loop wedges the queue; the bad message stays at
+- A poison loop wedges the queue. The bad message stays at
   the front and everything behind it waits.

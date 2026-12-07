@@ -50,10 +50,10 @@ taught you. A map, if you want it:
 
 | Failure | Where to look | Lab |
 | --- | --- | --- |
-| `order.new` never reaches payment | The payment binding in `swiftparcel/topology.py`; the routing key is wrong | 02 |
-| The poison message is delivered over and over | The poison handler in `swiftparcel/worker.py`; the nack requeues it | 03 |
-| The payment queue declares no dead-letter exchange | `PAYMENT_QUEUE_ARGS` in `swiftparcel/topology.py`; the DLX is gone | 04 |
-| The failing message never waits in the retry queue | `send_to_retry` in `swiftparcel/retry.py`; it publishes straight back to the work exchange | 05 |
+| `order.new` never reaches payment | The payment binding in `swiftparcel/topology.py`: the routing key is wrong | 02 |
+| The poison message is delivered over and over | The poison handler in `swiftparcel/worker.py`: the nack requeues it | 03 |
+| The payment queue declares no dead-letter exchange | `PAYMENT_QUEUE_ARGS` in `swiftparcel/topology.py`: the DLX is gone | 04 |
+| The failing message never waits in the retry queue | `send_to_retry` in `swiftparcel/retry.py`: it publishes straight back to the work exchange | 05 |
 | The payment queue is not durable, and orders publish transient | The payment declaration in `swiftparcel/topology.py` and the publish in `swiftparcel/api.py` | 06 |
 
 Fix each one, then re-run the verifier after each fix to

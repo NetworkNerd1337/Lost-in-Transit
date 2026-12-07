@@ -46,7 +46,7 @@ this in detail.
 | 02 | [Exchanges and routing](Lab-02-Exchanges-Routing) | The payment queue binds the wrong key, so orders vanish |
 | 03 | [Acknowledgements](Lab-03-Acknowledgements) | A poison message is requeued forever instead of dead-lettered |
 | 04 | [Dead-letter queues](Lab-04-Dead-Letter-Queues) | The payment queue declares no dead-letter exchange, so rejected messages vanish |
-| 05 | [Retries and backoff](Lab-05-Retries-Backoff) | A failed message retries immediately, with no delay; a retry storm |
+| 05 | [Retries and backoff](Lab-05-Retries-Backoff) | A failed message retries immediately, with no delay: a retry storm |
 | 06 | [Durability and scale](Lab-06-Durability-Scale) | Nothing is durable, so a broker restart eats the orders |
 | Capstone | [Black Friday](Capstone-Black-Friday) | All five bugs at once, on the biggest sale day |
 

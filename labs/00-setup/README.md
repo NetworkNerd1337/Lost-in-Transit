@@ -36,7 +36,7 @@ stand-in for the broker, so they work even without Docker.
 docker compose up -d
 ```
 
-Wait for the broker to answer. Poll, do not guess; the
+Wait for the broker to answer. Poll, do not guess. The
 broker takes a few seconds to start:
 
 ```bash

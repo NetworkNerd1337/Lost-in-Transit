@@ -33,7 +33,7 @@ one place. Three things send a message there:
 
 1. It is nacked or rejected with `requeue=False` (Lab 03).
 2. It expires in a queue with a TTL (Lab 05).
-3. It exceeds its queue's length limit; not used in this
+3. It exceeds its queue's length limit, not used in this
    series, but the same mechanism.
 
 Two things people get wrong about dead-letter queues:

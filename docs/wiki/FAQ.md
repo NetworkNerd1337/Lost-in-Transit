@@ -3,7 +3,7 @@
 ## Do I need Docker?
 
 Yes, for the live stack: RabbitMQ runs in a container. The
-verify scripts and the tests do not need it; they run
+verify scripts and the tests do not need it. They run
 against a small in-memory stand-in for the broker
 (`swiftparcel/broker.py`).
 
@@ -34,7 +34,7 @@ together.
 The verify scripts run against `FakeBroker`, an in-memory
 model of the broker that speaks the same small slice of the
 pika API the workers use. It models routing, dead letters,
-TTL, acks, and restarts; the behaviours the labs teach.
+TTL, acks, and restarts. The behaviours the labs teach.
 The live-stack steps in each lab README are for watching the
 real broker do the same things.
 

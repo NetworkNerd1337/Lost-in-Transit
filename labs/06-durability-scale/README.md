@@ -20,7 +20,7 @@ Durability is three promises, and all three must hold:
    its messages go with it.
 2. **The message is persistent.** Published with
    `delivery_mode=2`. A transient message (`delivery_mode=1`)
-   in a durable queue is still dropped on restart; the
+   in a durable queue is still dropped on restart. The
    queue survives, the message does not.
 3. **The publisher waits for confirmation.** The channel is
    opened with `confirm_delivery()` (in

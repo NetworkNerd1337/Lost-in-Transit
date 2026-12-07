@@ -41,7 +41,7 @@ Two safety nets catch messages that match nothing:
   it lands in `orders.dead` where it can be seen.
 - The API publishes with `mandatory=True`. A mandatory
   publish to an exchange with no alternate and no matching
-  binding fails loudly, the publisher gets the message back
+  binding fails loudly. The publisher gets the message back
   instead of the message vanishing.
 
 ## Break it

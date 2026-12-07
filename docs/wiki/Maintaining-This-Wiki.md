@@ -16,7 +16,7 @@ that touches `docs/wiki/`, and on manual dispatch. It clones
 the wiki repository, copies `docs/wiki/*.md` into it
 (deleting pages that no longer exist in the repo), commits,
 and pushes. It needs the `permissions: contents: write`
-grant at the top of the workflow; the repo's default
+grant at the top of the workflow. The repo's default
 workflow permissions are read-only, and without the grant
 the push is denied with a 403.
 

@@ -14,7 +14,7 @@ Get the stack running and prove a message flows end to end.
 | `notify` | Tells the customer | none |
 
 Everything publishes on `127.0.0.1` only. The broker's demo
-login is `swiftparcel` / `swiftparcel`; a lab credential, not
+login is `swiftparcel` / `swiftparcel`, a lab credential, not
 a secret.
 
 You need Docker and Docker Compose, and Python 3.12 or newer

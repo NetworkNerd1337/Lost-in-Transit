@@ -26,7 +26,7 @@ docker compose logs api | tail -20
 ```
 
 A 503 with "could not be routed" means the publish was
-mandatory and matched no binding; the topology is wrong.
+mandatory and matched no binding. The topology is wrong.
 See Lab 02.
 
 ## Orders sit in a queue and nobody consumes them

@@ -66,7 +66,7 @@ python3 -m venv .venv
 | 02-exchanges-routing | Exchanges and routing | The payment queue binds the wrong key, so orders vanish |
 | 03-acknowledgements | Acknowledgements | A poison message is requeued forever instead of dead-lettered |
 | 04-dead-letter-queues | Dead-letter queues | The payment queue declares no dead-letter exchange, so rejected messages vanish |
-| 05-retries-backoff | Retries and backoff | A failed message retries immediately, with no delay; a retry storm |
+| 05-retries-backoff | Retries and backoff | A failed message retries immediately, with no delay: a retry storm |
 | 06-durability-scale | Durability and scale | Nothing is durable, so a broker restart eats the orders |
 | capstone | Black Friday | All five bugs at once, on the biggest sale day |
 
@@ -131,7 +131,7 @@ TTL) and rejoin the pipeline at the stage they came from.
 
 **Do I need Docker?**
 Yes, for the live stack: RabbitMQ runs in a container. The
-verify scripts and the tests do not need it; they run
+verify scripts and the tests do not need it. They run
 against the in-memory broker stand-in.
 
 **Do I need to know RabbitMQ already?**

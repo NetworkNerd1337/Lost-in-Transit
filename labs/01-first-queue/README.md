@@ -63,7 +63,7 @@ docker compose up -d payment
 ```
 
 Then look at the payment queue in the management UI: the order
-is gone. Nobody charged it, nobody will; the broker removed
+is gone. Nobody charged it, nobody will. The broker removed
 it on delivery, and the crash took the only copy with it. That
 is what `auto_ack=True` costs: a crash is no longer a
 redelivery, it is a loss.
